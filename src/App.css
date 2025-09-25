@@ -1,38 +1,119 @@
-.App {
-  text-align: center;
+/* .hero-bg {
+  background: linear-gradient(135deg, #0B0E1C, #1C2A4D); /* deep purple-blue gradient */
+/* }
+
+.glow-icon {
+  box-shadow: 0 0 30px rgba(100, 149, 237, 0.8); /* glowing blue aura */
+  /* border-radius: 50%;
+  background-color: white;
+  padding: 10px;
+}
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+background: linear-gradient(135deg, #d6e0ff, #f0dcff);
+
+  background-attachment: fixed;
+  background-size: cover;
+} */ 
+
+/* --- Global improvements --- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  color: #0B0E1C;
+  background: linear-gradient(135deg, #d6e0ff, #f0dcff);
+  background-attachment: fixed; /* will switch on phones for smoother scroll */
+  background-size: cover;
+  overflow-x: hidden; /* prevent sideways scroll on small screens */
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* --- Hero section --- */
+.hero-bg { 
+  background: linear-gradient(135deg, #0B0E1C, #1C2A4D);
+  color: #fff;
+  min-height: 60vh;
+  padding: 72px 48px;           /* generous on desktop */
+  border-radius: 24px;
+  margin: 24px auto;
+  max-width: 1100px;            /* avoids ultra-wide stretch */
+  display: grid;
+  place-items: center;
+  text-align: center;           /* safe default for mixed content */
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+/* Make typical hero text scale nicely even without extra classes */
+.hero-bg h1 {
+  font-size: clamp(1.75rem, 2.5vw + 1rem, 2.75rem);
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+.hero-bg p {
+  font-size: clamp(1rem, 1.1vw + 0.8rem, 1.25rem);
+  opacity: 0.9;
+  margin: 0 auto 20px;
+  max-width: 65ch;
+}
+
+/* --- Glowing icon --- */
+.glow-icon {
+  box-shadow: 0 0 30px rgba(100, 149, 237, 0.8);
+  border-radius: 50%;
+  background-color: white;
+  padding: 10px;
+  display: inline-grid;
+  place-items: center;
+  width: clamp(56px, 8vw, 96px);
+  height: clamp(56px, 8vw, 96px);
+}
+.glow-icon img,
+.glow-icon svg {
+  width: 60%;
+  height: 60%;
+}
+
+/* --- Tablet down --- */
+@media (max-width: 992px) {
+  .hero-bg {
+    min-height: 55vh;
+    padding: 48px 24px;
+    border-radius: 20px;
+    margin: 20px 16px;
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
+/* --- Phones --- */
+@media (max-width: 768px) {
+  /* iOS Safari fix: disable fixed background for smooth scrolling */
+  body { background-attachment: scroll; }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+  .hero-bg {
+    min-height: 50vh;
+    padding: 24px 16px;
+    border-radius: 18px;
+    margin: 16px 12px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .glow-icon {
+    width: clamp(52px, 14vw, 84px);
+    height: clamp(52px, 14vw, 84px);
   }
 }
+
+/* --- Extra-small phones --- */
+@media (max-width: 480px) {
+  .hero-bg {
+    min-height: 46vh;
+    padding: 16px;
+    border-radius: 16px;
+    margin: 12px;
+  }
+}
+
